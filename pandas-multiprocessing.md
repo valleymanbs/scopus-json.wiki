@@ -15,7 +15,8 @@ Read the large input file in smaller chunks so it wouldn't run into MemoryError 
 
 Pandas read_table method can take chunksize as an argument and return an iterator while reading a file. This means that you can process individual DataFrames consisting of chunksize rows at a time. You can then put the individual results together.
 
-`import pandas as pd
+`
+import pandas as pd
 
 LARGE_FILE = "D:\\my_large_file.txt"
 CHUNKSIZE = 100000 # processing 100,000 rows at a time
@@ -32,13 +33,15 @@ if __name__ == '__main__':
                 # process each data frame
                 result += process_frame(df)
 
-        print "There are %d rows of data"%(result)`
+        print "There are %d rows of data"%(result)
+`
 
 The code chunk above shows you how to read file in smaller chunks and process each chunk at a time. You can also add a multiprocessing twist to it to get performance boost. Here is a multiprocessing version of the same snippet from above.
 
    
 
-`import pandas as pd
+`
+import pandas as pd
 import multiprocessing as mp
 
 LARGE_FILE = "D:\\my_large_file.txt"
@@ -62,6 +65,7 @@ if __name__ == '__main__':
         for f in funclist:
                 result += f.get(timeout=10) # timeout in 10 seconds
 
-        print "There are %d rows of data"%(result)`
+        print "There are %d rows of data"%(result)
+`
 
 The code snippet above should be fairly self explanatory. The idea here is to asynchronously process chunk of data by pushing it into a multiprocessing pool queue. Each process in pool will work on the task, and return the result.
